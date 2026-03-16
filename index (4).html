@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Faisal</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(45deg,#1a2a6c,#b21f1f,#fdbb2d);
+color:white;
+overflow:hidden;
+}
+
+h1{
+font-size:40px;
+letter-spacing:2px;
+text-shadow:0 0 10px #fff,0 0 20px #ff4da6,0 0 30px #ff4da6;
+margin-top:20px;
+}
+
+.slide{
+width:85%;
+border-radius:15px;
+margin-top:20px;
+}
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.2;}
+50%{opacity:1;}
+100%{opacity:0.2;}
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+background:#ff4081;
+border:none;
+color:white;
+border-radius:10px;
+margin-top:20px;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Faisal ✨</h1>
+
+<p id="countdown"></p>
+
+<button onclick="surprise()">Tap for Surprise</button>
+
+<audio id="music" src="birthday.mp3"></audio>
+
+<div id="photos" style="display:none;">
+
+<img class="slide" src="IMG-20260312-WA0020.jpg">
+<img class="slide" src="IMG-20260312-WA0018.jpg">
+<img class="slide" src="IMG-20260312-WA0019.jpg">
+
+</div>
+
+<script>
+
+/* COUNTDOWN */
+
+var birthday=new Date("March 17, 2026 00:00:00").getTime();
+
+var x=setInterval(function(){
+
+var now=new Date().getTime();
+var distance=birthday-now;
+
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+hours+"h "+minutes+"m "+seconds+"s";
+
+if(distance<0){
+clearInterval(x);
+document.getElementById("countdown").innerHTML="🎉 It's Birthday Time 🎉";
+}
+
+},1000);
+
+
+/* STAR BACKGROUND */
+
+for(let i=0;i<80;i++){
+
+let star=document.createElement("div");
+star.className="star";
+
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+
+document.body.appendChild(star);
+
+}
+
+
+/* SLIDESHOW */
+
+var slideIndex=0;
+
+function showSlides(){
+
+var slides=document.getElementsByClassName("slide");
+
+for(let i=0;i<slides.length;i++){
+slides[i].style.display="none";
+}
+
+slideIndex++;
+
+if(slideIndex>slides.length){
+slideIndex=1;
+}
+
+slides[slideIndex-1].style.display="block";
+
+setTimeout(showSlides,2000);
+
+}
+
+
+/* SURPRISE BUTTON */
+
+function surprise(){
+
+document.getElementById("photos").style.display="block";
+
+document.getElementById("music").play();
+
+showSlides();
+
+confetti({
+particleCount:200,
+spread:120,
+origin:{y:0.6}
+});
+
+createHearts();
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHearts(){
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"%";
+heart.style.top="100%";
+heart.style.fontSize="24px";
+heart.style.animation="floatUp 4s linear";
+
+document.body.appendChild(heart);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
